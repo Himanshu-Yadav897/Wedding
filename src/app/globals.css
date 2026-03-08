@@ -1,26 +1,257 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: #faf7f0;
+  --color-cream-dark: #f0e9d8;
+  --color-gold: #c6a34e;
+  --color-gold-light: #e8d5a3;
+  --color-gold-dark: #8b6914;
+  --color-burgundy: #6b1d2a;
+  --color-deep-maroon: #3d0c15;
+  --color-charcoal: #2c2c2c;
+  --color-warm-white: #fffdf7;
+  --color-blush: #f5e6e0;
+  --color-sage: #7a916d;
+  --color-royal-green: #1a3a2a;
+  --color-dark-bg: #1a0f06;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Reset ─────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #faf7f0;
+  color: #2c2c2c;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #e8d5a3;
+  color: #1a0f06;
+}
+
+/* ── Font Classes ──────────────────── */
+.font-heading {
+  font-family: "Cormorant Garamond", "Georgia", serif;
+}
+
+.font-body {
+  font-family: "Cormorant", "Georgia", serif;
+}
+
+.font-accent {
+  font-family: "Gotu", "Trebuchet MS", sans-serif;
+}
+
+/* ── Ornamental Divider ────────────── */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, #c6a34e, transparent);
+}
+
+/* ── Golden Shimmer Text ───────────── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #8b6914 0%,
+    #c6a34e 20%,
+    #e8d5a3 50%,
+    #c6a34e 80%,
+    #8b6914 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ── Slow Spin ─────────────────────── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 30s linear infinite;
+}
+
+/* ── Glassmorphism Card ────────────── */
+.glass-card {
+  background: rgba(255, 253, 247, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(198, 163, 78, 0.12);
+}
+
+/* ── Navbar Responsive ─────────────── */
+.nav-desktop {
+  display: flex !important;
+}
+.nav-mobile-btn {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .nav-desktop {
+    display: none !important;
+  }
+  .nav-mobile-btn {
+    display: flex !important;
+  }
+}
+
+/* ── Nav link hover underline ──────── */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #c6a34e;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+.nav-link:hover {
+  color: #c6a34e !important;
+}
+
+/* ── Responsive Grid Helpers ────────── */
+.grid-venue,
+.grid-gallery {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .grid-venue {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .md-text-right {
+    text-align: right;
+  }
+  .md-text-left {
+    text-align: left;
+  }
+  .md-pr-half {
+    padding-right: 55%;
+    padding-left: 0;
+  }
+  .md-pl-half {
+    padding-left: 55%;
+    padding-right: 0;
+  }
+  .md-dot-center {
+    left: 50% !important;
+    transform: translateX(-6px);
+  }
+  .md-line-center {
+    left: 50% !important;
+  }
+  .md-line-mobile {
+    display: none !important;
+  }
+  .md-dot-mobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .md-dot-center {
+    display: none !important;
+  }
+  .md-line-center {
+    display: none !important;
+  }
+}
+
+/* ── Hero Image — mobile-first ───── */
+.hero-image {
+  width: 180% !important;
+  max-width: none !important;
+}
+
+@media (min-width: 768px) {
+  .hero-image {
+    width: 100% !important;
+  }
+}
+
+/* ── Palace SVG stroke draw ──────── */
+.palace-stroke {
+  will-change: stroke-dashoffset;
+}
+
+/* ── Lotus petal animation ──────── */
+.lotus-petal {
+  will-change: transform, opacity;
+}
+
+/* ── GSAP Split Text ──────────────── */
+.split-char {
+  will-change: transform, opacity;
+}
+
+/* ── Story Word Reveal ───────────── */
+.story-word {
+  will-change: opacity, filter;
+}
+
+/* ── Horizontal Gallery ──────────── */
+.h-gallery-card {
+  will-change: transform;
+}
+
+/* ── Custom Scrollbar ──────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #1a0f06;
+}
+::-webkit-scrollbar-thumb {
+  background: #c6a34e;
+  border-radius: 3px;
 }
